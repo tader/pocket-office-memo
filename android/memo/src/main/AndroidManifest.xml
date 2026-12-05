@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+ <uses-permission android:name="android.permission.WAKE_LOCK"/>
+ <application>
+  <service android:name=".MemoRecordingService" android:exported="false" android:foregroundServiceType="microphone"/>
+  <activity android:name=".MemoPermissionActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.Material.Light.Dialog.Alert"/>
+  <activity android:name=".MemoAssistActivity" android:label="Pocket Office Memo" android:exported="true" android:permission="android.permission.ACCESS_VOICE_INTERACTION_SERVICE" android:excludeFromRecents="true" android:showWhenLocked="true" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+   <intent-filter><action android:name="android.intent.action.ASSIST"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+  </activity>
+  <activity-alias android:name=".MemoVoiceSearchActivity" android:targetActivity=".MemoAssistActivity" android:enabled="false" android:exported="true" android:permission="android.permission.ACCESS_VOICE_INTERACTION_SERVICE">
+   <intent-filter><action android:name="android.speech.action.VOICE_SEARCH_HANDS_FREE"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+  </activity-alias>
+ </application>
+</manifest>
